@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Apple Style</title>
+  <style>
+    :root {
+      --bg-color: #585757;
+      --btn-color: #ffffff;
+      --btn-hover: #ffffff;
+      --accent: #ff9f0a;
+      --text: #000000;
+      --radius: 18px;
+      --font: "SF Pro Display", "Helvetica Neue", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      font-family: var(--font);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      width: 320px;
+      max-width: 90vw;
+      background: var(--bg-color);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .display {
+      background: var(--bg-color);
+      padding: 20px;
+      text-align: right;
+      font-size: 2.5rem;
+      color: var(--text);
+      word-wrap: break-word;
+      min-height: 80px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg-color);
+      flex: 1;
+    }
+
+    button {
+      border: none;
+      background: var(--btn-color);
+      border-radius: var(--radius);
+      font-size: 1.5rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      height: 70px;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+      transform: scale(1.03);
+    }
+
+    .operator {
+      background: var(--accent);
+      color: white;
+    }
+
+    .operator:hover {
+      background: #ffb340;
+    }
+
+    .wide {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 400px) {
+      .display {
+        font-size: 2rem;
+      }
+      button {
+        height: 60px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="operator" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="inputValue('÷')">÷</button>
+      <button class="operator" onclick="inputValue('×')">×</button>
+      <button class="operator" onclick="inputValue('-')">−</button>
+
+      <button onclick="inputValue('7')">7</button>
+      <button onclick="inputValue('8')">8</button>
+      <button onclick="inputValue('9')">9</button>
+      <button class="operator" onclick="inputValue('+')">+</button>
+
+      <button onclick="inputValue('4')">4</button>
+      <button onclick="inputValue('5')">5</button>
+      <button onclick="inputValue('6')">6</button>
+      <button class="operator" onclick="calculateResult()">=</button>
+
+      <button onclick="inputValue('1')">1</button>
+      <button onclick="inputValue('2')">2</button>
+      <button onclick="inputValue('3')">3</button>
+      <button onclick="inputValue('.')">.</button>
+
+      <button class="wide" onclick="inputValue('0')">0</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    let expression = "";
+
+    function inputValue(value) {
+      if (display.textContent === "0" && !isNaN(value)) {
+        expression = value;
+      } else {
+        expression += value;
+      }
+      display.textContent = expression;
+    }
+
+    function clearDisplay() {
+      expression = "";
+      display.textContent = "0";
+    }
+
+    function calculateResult() {
+      try {
+        let sanitized = expression.replace(/×/g, "*").replace(/÷/g, "/");
+        let result = eval(sanitized);
+        display.textContent = result;
+        expression = result.toString();
+      } catch {
+        display.textContent = "Error";
+        expression = "";
+      }
+    }
+  </script>
+</body>
+</html>
